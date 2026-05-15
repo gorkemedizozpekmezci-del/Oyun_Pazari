@@ -1,0 +1,42 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<style>
+    /* Sayfayı dikeyde ortalamak için özel ayar */
+    .register-container { display: flex; align-items: center; justify-content: center; min-height: 75vh; }
+    .register-card { border: 1px solid #dc3545; background-color: #1e1e1e; border-radius: 12px; width: 100%; max-width: 400px; box-shadow: 0 10px 30px rgba(220, 53, 69, 0.1); }
+    .form-control { background-color: #2a2a2a; border: 1px solid #444; color: white; }
+    .form-control:focus { background-color: #333; color: white; border-color: #dc3545; box-shadow: none; }
+    .btn-register { background-color: #dc3545; border: none; font-weight: bold; transition: 0.3s; }
+    .btn-register:hover { background-color: #bb2d3b; transform: translateY(-2px); }
+</style>
+
+<div class="register-container">
+    <div class="register-card p-4 shadow-lg">
+        <h3 class="text-center mb-4 fw-bold text-white text-uppercase">Yeni Hesap Oluştur</h3>
+
+        <form action="{{ url_for('register') }}" method="POST">
+            <div class="mb-3">
+                <label class="form-label small text-secondary">Kullanıcı Adı</label>
+                <input type="text" name="kullanici_adi" class="form-control" placeholder="Kullanıcı adınızı seçin" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label small text-secondary">Şifre</label>
+                <input type="password" name="sifre" class="form-control" placeholder="Güçlü bir şifre girin" required>
+            </div>
+            <button type="submit" class="btn btn-register text-white w-100 py-2 mt-2 shadow">KAYIT OL</button>
+        </form>
+
+        <div class="text-center mt-4 border-top pt-3 border-secondary">
+            <p class="small text-secondary mb-1">Zaten üye misin?</p>
+            <a href="{{ url_for('login') }}" class="text-danger text-decoration-none fw-bold">Giriş Yap</a>
+        </div>
+        
+        <div class="text-center mt-3">
+            <a href="{{ url_for('index') }}" class="text-info small text-decoration-none">
+                <i class="bi bi-arrow-left"></i> Markete Geri Dön
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

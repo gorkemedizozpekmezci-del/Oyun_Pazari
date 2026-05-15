@@ -1,0 +1,100 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<style>
+    /* Tasarım ve Stil Ayarları */
+    .search-bar { background-color: #222; border: 1px solid #333; color: white; }
+    .search-bar:focus { background-color: #252525; color: white; border-color: #ff4b2b; box-shadow: none; }
+    
+    .category-nav-wrapper { background-color: #ffffff; border-bottom: 1px solid #ddd; }
+    .category-item { color: #333; text-decoration: none; font-size: 13px; font-weight: 600; white-space: nowrap; padding: 0 15px; transition: 0.2s; }
+    .category-item:hover { color: #ff4b2b; }
+    .divider { color: #eee; user-select: none; }
+
+    .kasa-section { background: linear-gradient(90deg, #1a1a1a 0%, #2c2c2c 100%); border: 1px solid #ffc107; border-radius: 10px; margin-top: 20px; }
+    .card { background-color: #1a1a1a; border: 1px solid #2a2a2a; border-radius: 12px; transition: all 0.3s ease; height: 100%; }
+    .card:hover { transform: translateY(-10px); border-color: #ff4b2b; box-shadow: 0 10px 20px rgba(255, 75, 43, 0.2); }
+    .btn-buy { background-color: #ff4b2b; color: white; font-weight: bold; border-radius: 8px; border: none; padding: 12px; transition: 0.3s; }
+    .btn-buy:hover { background-color: #e63e21; }
+    .price-tag { color: #ffc107; font-size: 22px; font-weight: 800; }
+    
+    .admin-alert { background: #ffc107; color: #000; border: none; font-weight: 600; }
+</style>
+
+<div class="category-nav-wrapper shadow-sm mb-4">
+    <div class="container">
+        <div class="d-flex justify-content-start py-2 overflow-auto">
+            <a href="/" class="category-item">Tüm Oyunlar</a>
+            <span class="divider">|</span>
+            <a href="{{ url_for('kategori_filtrele', kategori_adi='CS2 Skin Market') }}" class="category-item">CS2 Skin Market</a>
+            <span class="divider">|</span>
+            <a href="{{ url_for('kategori_filtrele', kategori_adi='Valorant VP') }}" class="category-item">Valorant VP</a>
+            <span class="divider">|</span>
+            <a href="{{ url_for('kategori_filtrele', kategori_adi='LoL RP') }}" class="category-item">LoL RP</a>
+            <span class="divider">|</span>
+            <a href="{{ url_for('kategori_filtrele', kategori_adi='MLBB Elmas') }}" class="category-item">MLBB Elmas</a>
+            <span class="divider">|</span>
+            <a href="{{ url_for('kategori_filtrele', kategori_adi='Steam Cüzdan') }}" class="category-item">Steam Cüzdan</a>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    {% if session.get('is_admin') %}
+    <div class="alert admin-alert mt-3 d-flex justify-content-between align-items-center shadow-sm">
+        <span><i class="bi bi-info-circle-fill"></i> Yönetici Modu Aktif.</span>
+        <a href="{{ url_for('admin_panel') }}" class="btn btn-dark btn-sm">Admin Paneline Git</a>
+    </div>
+    {% endif %}
+
+    {% if not request.args.get('q') and request.path == '/' %} 
+    <div class="kasa-section p-5 text-center my-4 shadow-lg">
+        <h1 class="text-warning fw-bold display-4">CS2 ŞANS KASASI</h1>
+        <p class="lead text-light">Ejderha Ruhu ve Nadir Skinler! Sadece 100 TL.</p>
+        <div class="mt-4">
+            <a href="{{ url_for('hizli_kasa_ac') }}" class="btn btn-warning btn-lg px-5 py-3 fw-bold shadow">KASAYI AÇ (100 TL)</a>
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="mt-5 mb-4">
+        <h2 class="fw-bold text-uppercase m-0 text-white">
+            {% if request.args.get('q') %}
+                "{{ request.args.get('q') }}" Sonuçları
+            {% else %}
+                Market Ürünleri
+            {% endif %}
+        </h2>
+        <div style="height: 4px; width: 80px; background-color: #ff4b2b; margin-top: 8px;"></div>
+    </div>
+
+    <div class="row">
+        {% if urunler %}
+            {% for urun in urunler %}
+            <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                <div class="card p-3 shadow-sm d-flex flex-column">
+                    <div class="text-center d-flex flex-column h-100">
+                        <span class="text-secondary small text-uppercase mb-2">{{ urun.oyun_adi }}</span>
+                        <h5 class="text-white fw-bold mb-3" style="min-height: 48px;">{{ urun.urun_adi }}</h5>
+                        <div class="mt-auto">
+                            <p class="price-tag mb-1">{{ urun.fiyat }} TL</p>
+                            <p class="text-muted small mb-3">Stok: {{ urun.stok }}</p>
+                            
+                            {% if urun.stok > 0 %}
+                                <a href="{{ url_for('sepete_ekle', urun_id=urun.id) }}" class="btn btn-buy w-100">SEPETE EKLE</a>
+                            {% else %}
+                                <button class="btn btn-secondary w-100" disabled>STOK YOK</button>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="col-12 text-center py-5">
+                <h4 class="text-muted">Aradığınız kriterlere uygun ürün bulunamadı.</h4>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

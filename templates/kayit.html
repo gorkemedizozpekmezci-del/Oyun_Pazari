@@ -1,0 +1,54 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<style>
+    /* Kayıt Sayfasına Özel Tasarım */
+    .register-wrapper { 
+        display: flex; 
+        align-items: center; 
+        justify-content: center; 
+        min-height: 80vh; 
+    }
+    .register-card { 
+        background-color: #1e1e1e; 
+        border: 1px solid #333; 
+        padding: 30px; 
+        border-radius: 10px; 
+        width: 100%; 
+        max-width: 400px; 
+    }
+    .form-control { background-color: #2a2a2a; border: 1px solid #444; color: white; }
+    .form-control:focus { background-color: #333; color: white; border-color: #ff4b2b; box-shadow: none; }
+    .btn-register { background-color: #ff4b2b; border: none; font-weight: bold; transition: 0.3s; }
+    .btn-register:hover { background-color: #e03e22; transform: translateY(-2px); }
+</style>
+
+<div class="container register-wrapper">
+    <div class="register-card shadow-lg">
+        <h3 class="text-center mb-4 text-danger fw-bold text-uppercase">Kayıt Ol</h3>
+        
+        <form action="{{ url_for('register') }}" method="POST">
+            <div class="mb-3">
+                <label class="form-label small text-secondary">Kullanıcı Adı</label>
+                <input type="text" name="username" class="form-control" placeholder="Kullanıcı adınızı seçin" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label small text-secondary">Şifre</label>
+                <input type="password" name="password" class="form-control" placeholder="Güçlü bir şifre girin" required>
+            </div>
+            <button type="submit" class="btn btn-register text-white w-100 py-2 mt-2 shadow">HESAP OLUŞTUR</button>
+        </form>
+
+        <div class="text-center mt-4 border-top pt-3 border-secondary">
+            <p class="small text-muted">Zaten hesabın var mı?</p>
+            <a href="{{ url_for('login') }}" class="btn btn-outline-light btn-sm w-100">Giriş Yap</a>
+        </div>
+        
+        <div class="text-center mt-3">
+            <a href="{{ url_for('index') }}" class="text-info small text-decoration-none">
+                <i class="bi bi-arrow-left"></i> Markete Geri Dön
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

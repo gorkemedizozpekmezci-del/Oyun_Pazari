@@ -1,0 +1,92 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<style>
+    .table { background-color: #1e1e1e; color: white; border: 1px solid #333; border-radius: 8px; overflow: hidden; }
+    .table thead { background-color: #2a2a2a; color: #ff4b2b; }
+    .table-hover tbody tr:hover { background-color: #252525; color: white; cursor: default; }
+    .text-warning { color: #ffc107 !important; }
+    .badge-game { background-color: #444; color: #ddd; font-weight: 500; }
+    .cart-summary { background: #1a1a1a; border: 1px solid #ff4b2b; }
+</style>
+
+<div class="container mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3 class="fw-bold text-white"><i class="bi bi-cart-fill text-danger"></i> ALIŞVERİŞ SEPETİM</h3>
+        <div>
+            <span class="badge bg-secondary p-2">{{ urunler|length }} Ürün Bekliyor</span>
+            {% if urunler %}
+            <a href="{{ url_for('sepeti_bosalt') }}" class="btn btn-outline-danger btn-sm ms-2">
+                <i class="bi bi-trash3"></i> Sepeti Temizle
+            </a>
+            {% endif %}
+        </div>
+    </div>
+    
+    <div class="table-responsive shadow-lg">
+        <table class="table table-hover align-middle mb-0">
+            <thead>
+                <tr>
+                    <th class="ps-4">Oyun / Kategori</th>
+                    <th>Ürün Detayı</th>
+                    <th>Birim Fiyat</th>
+                    <th class="text-center">İşlem</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for urun in urunler %}
+                <tr>
+                    <td class="ps-4">
+                        <span class="badge badge-game">{{ urun.oyun_adi }}</span>
+                    </td>
+                    <td>
+                        <div class="fw-bold text-white">{{ urun.urun_adi }}</div>
+                        <small class="text-muted">Dijital Teslimat</small>
+                    </td>
+                    <td class="fw-bold text-warning">{{ urun.fiyat }} TL</td>
+                    <td class="text-center">
+                        <a href="{{ url_for('sepetten_cikar', urun_id=urun.id) }}" class="btn btn-sm btn-outline-secondary border-0" title="Kaldır">
+                            <i class="bi bi-x-lg text-danger"></i>
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+
+                {% if not urunler %}
+                <tr>
+                    <td colspan="4" class="text-center text-muted py-5">
+                        <i class="bi bi-cart-x fs-1 d-block mb-3 text-secondary"></i>
+                        <h5 class="mb-1">Sepetiniz şu an boş.</h5>
+                        <p class="small">Hemen markete dönüp dilediğin ürünü ekleyebilirsin.</p>
+                        <a href="{{ url_for('index') }}" class="btn btn-danger btn-sm mt-2 px-4">Alışverişe Başla</a>
+                    </td>
+                </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+    
+    {% if urunler %}
+    <div class="mt-4 p-4 cart-summary rounded d-flex justify-content-between align-items-center shadow">
+        <div>
+            <h4 class="text-white m-0">Ödenecek Toplam: <span class="text-warning">{{ toplam }} TL</span></h4>
+            <p class="text-muted small m-0">İşlem onaylandığında bakiyenizden otomatik düşülecektir.</p>
+        </div>
+        <div class="text-end">
+            <div class="mb-2 text-white-50 small">Mevcut Bakiyeniz: <strong>{{ session.bakiye }} TL</strong></div>
+            <a href="{{ url_for('sepet_onayla') }}" class="btn btn-warning btn-lg fw-bold px-5">
+                <i class="bi bi-check-circle-fill"></i> SATIN ALMAYI TAMAMLA
+            </a>
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="mt-4 mb-5">
+        <a href="{{ url_for('index') }}" class="btn btn-outline-light">
+            <i class="bi bi-arrow-left"></i> Markete Geri Dön
+        </a>
+    </div>
+</div>
+{% endblock %}
